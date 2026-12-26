@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <!-- Pre-compiled Static Tailwind CSS (Zero runtime CDN overhead) -->
-  <link rel="stylesheet" href="assets/tailwind.min.css" />
+  <link rel="stylesheet" href="assets/tailwind.min.css?v=20261226b" />
 
   <!-- Google Fonts: Space Grotesk + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -165,13 +165,13 @@
         <div class="pop-card rounded-2xl p-6 md:p-8 bg-[#F0FDF4]">
           <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
             <div class="flex flex-col items-center shrink-0">
-              <button type="button" onclick="toggleAutoOutfit()" class="relative group cursor-pointer focus:outline-none" title="點擊暫停或繼續每秒自動換裝">
+              <button type="button" onclick="toggleAutoOutfit()" class="flex flex-col items-center group cursor-pointer focus:outline-none" title="點擊暫停或繼續每秒自動換裝">
                 <img id="author-outfit-img" src="assets/outfits/outfit_12.webp" alt="李佳恩老師 (begin0808)" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-slate-800 shadow-[5px_5px_0_#1E293B] bg-white transition-transform duration-150 group-hover:scale-[1.03]" />
-                <span id="author-outfit-pill" class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#FDE047] group-hover:bg-[#FACC15] border-2 border-slate-800 shadow-[2px_2px_0_#1E293B] text-[11px] font-black text-slate-900 flex items-center gap-1">
+                <span id="author-outfit-pill" class="mt-3 whitespace-nowrap px-3 py-1 rounded-full bg-[#FDE047] group-hover:bg-[#FACC15] border-2 border-slate-800 shadow-[2px_2px_0_#1E293B] text-[11px] font-black text-slate-900 inline-flex items-center gap-1">
                   <span>👔 自動換裝中</span>
                 </span>
               </button>
-              <div id="author-outfit-label" class="mt-4 text-[11px] font-bold text-slate-500 text-center"></div>
+              <div id="author-outfit-label" class="mt-2 text-[11px] font-bold text-slate-500 text-center"></div>
             </div>
             <div class="flex-1 text-center md:text-left">
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
