@@ -164,7 +164,15 @@
         <!-- 關於作者 -->
         <div class="pop-card rounded-2xl p-6 md:p-8 bg-[#F0FDF4]">
           <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
-            <img src="assets/avatar_head.webp" alt="李佳恩老師 (begin0808)" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-slate-800 shadow-[5px_5px_0_#1E293B] bg-white shrink-0" />
+            <div class="flex flex-col items-center shrink-0">
+              <button type="button" onclick="toggleAutoOutfit()" class="relative group cursor-pointer focus:outline-none" title="點擊暫停或繼續每秒自動換裝">
+                <img id="author-outfit-img" src="assets/outfits/outfit_12.webp" alt="李佳恩老師 (begin0808)" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-slate-800 shadow-[5px_5px_0_#1E293B] bg-white transition-transform duration-150 group-hover:scale-[1.03]" />
+                <span id="author-outfit-pill" class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#FDE047] group-hover:bg-[#FACC15] border-2 border-slate-800 shadow-[2px_2px_0_#1E293B] text-[11px] font-black text-slate-900 flex items-center gap-1">
+                  <span>👔 自動換裝中</span>
+                </span>
+              </button>
+              <div id="author-outfit-label" class="mt-4 text-[11px] font-bold text-slate-500 text-center"></div>
+            </div>
             <div class="flex-1 text-center md:text-left">
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
                 <span class="px-3 py-1 rounded-lg bg-[#FDE047] border-2 border-slate-800 text-xs font-black">南大附中生活科技老師</span>
@@ -1776,9 +1784,75 @@
     window.addEventListener('hashchange', syncFromHash);
 
     // 初始化
+    // 作者頁 11 套形象換裝彩蛋（排除首頁藏青夾克，不重複，每秒自動輪播）
+    const AUTHOR_OUTFITS = [{"src": "assets/outfits/outfit_02.webp", "label": "焦糖棕麂皮夾克"}, {"src": "assets/outfits/outfit_03.webp", "label": "英倫格紋西裝"}, {"src": "assets/outfits/outfit_04.webp", "label": "酒紅毛衣疊穿襯衫"}, {"src": "assets/outfits/outfit_05.webp", "label": "都會黑皮夾克"}, {"src": "assets/outfits/outfit_06.webp", "label": "科技機能防風外套"}, {"src": "assets/outfits/outfit_07.webp", "label": "墨綠休閒西裝高領"}, {"src": "assets/outfits/outfit_08.webp", "label": "炭灰人字紋毛呢外套"}, {"src": "assets/outfits/outfit_09.webp", "label": "炭灰西裝針織領帶"}, {"src": "assets/outfits/outfit_10.webp", "label": "韓系駝色羊毛大衣"}, {"src": "assets/outfits/outfit_11.webp", "label": "韓系黑大衣格紋圍巾"}, {"src": "assets/outfits/outfit_12.webp", "label": "韓系霧黑短版羽絨"}];
+    let currentOutfitIdx = -1;
+    let outfitTimer = null;
+    let outfitAutoRunning = true;
+    let outfitsPreloaded = false;
+
+    function preloadAuthorOutfits() {
+      if (outfitsPreloaded) return;
+      outfitsPreloaded = true;
+      AUTHOR_OUTFITS.forEach(item => {
+        const pre = new Image();
+        pre.src = item.src;
+      });
+    }
+
+    function applyAuthorOutfit(idx) {
+      const img = document.getElementById('author-outfit-img');
+      const lbl = document.getElementById('author-outfit-label');
+      if (!img || !AUTHOR_OUTFITS.length) return;
+      currentOutfitIdx = idx;
+      const item = AUTHOR_OUTFITS[idx];
+      img.src = item.src;
+      if (lbl) lbl.textContent = `${item.label} (${idx + 1}/${AUTHOR_OUTFITS.length})`;
+    }
+
+    function nextAuthorOutfit() {
+      if (AUTHOR_OUTFITS.length < 2) return;
+      const nextIdx = (currentOutfitIdx + 1) % AUTHOR_OUTFITS.length;
+      applyAuthorOutfit(nextIdx);
+    }
+
+    function startAutoOutfit() {
+      if (outfitTimer) clearInterval(outfitTimer);
+      outfitAutoRunning = true;
+      preloadAuthorOutfits();
+      const pill = document.getElementById('author-outfit-pill');
+      if (pill) pill.innerHTML = '<span>👔 自動換裝中</span>';
+      outfitTimer = setInterval(() => {
+        if (activeTab === 'about' && !searchQuery && !document.hidden) {
+          nextAuthorOutfit();
+        }
+      }, 1000);
+    }
+
+    function toggleAutoOutfit() {
+      const pill = document.getElementById('author-outfit-pill');
+      if (outfitAutoRunning) {
+        if (outfitTimer) clearInterval(outfitTimer);
+        outfitTimer = null;
+        outfitAutoRunning = false;
+        if (pill) pill.innerHTML = '<span>▶ 點擊繼續換裝</span>';
+      } else {
+        nextAuthorOutfit();
+        startAutoOutfit();
+      }
+    }
+
+    function initAuthorOutfit() {
+      if (!AUTHOR_OUTFITS.length) return;
+      const startIdx = Math.floor(Math.random() * AUTHOR_OUTFITS.length);
+      applyAuthorOutfit(startIdx);
+      startAutoOutfit();
+    }
+
     syncFromHash();
     initVisitorCounter();
     initGitHubStars();
+    initAuthorOutfit();
   </script>
 
   <!-- GoatCounter Analytics -->
