@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 更新網站標題 -->
+    <title>Studio0808 智造實驗室 | Tech Lab</title>
+    <!-- 網站圖標 (Favicon) -->
+    <link rel="icon" href="favicon.png" type="image/png">
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Google Fonts: Noto Sans TC (黑體) & JetBrains Mono (程式碼字體) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 引入 FontAwesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a; /* 深色背景 Slate-900 */
+            color: #e2e8f0;
+            
+            /* 科技網格背景 */
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* 霓虹光暈效果 */
+        .neon-glow:hover {
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        /* 卡片基礎樣式 */
+        .tech-card {
+            background: rgba(30, 41, 59, 0.7); /* Slate-800 with opacity */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--hover-color);
+            box-shadow: 0 0 20px var(--hover-glow);
+        }
+
+        /* 標題打字機游標效果 */
+        .typing-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 新增：文字漸層流動動畫 */
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animate-gradient-flow {
+            background-size: 200% auto;
+            animation: gradient-flow 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4 relative overflow-x-hidden">
+
+    <!-- 頂部裝飾線條 -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 z-50 shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
+
+    <!-- 主要容器 -->
+    <main class="w-full max-w-6xl z-10 pb-20">
+        
+        <!-- 標題區 -->
+        <header class="text-center mb-20 mt-8">
+            <div class="inline-block mb-4 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-400 text-xs font-mono tracking-widest">
+                SYSTEM.INIT_READY
+            </div>
+            
+            <!-- 更新後的標題：加入流動漸層與發光陰影 -->
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-indigo-400 animate-gradient-flow drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]">Studio0808</span>
+                <span class="text-white drop-shadow-lg">智造實驗室</span>
+            </h1>
+            <p class="text-slate-400 text-lg font-mono mb-10 typing-cursor">> Studio0808 Manufacturing Lab v2.0</p>
+            
+            <!-- 自我介紹卡片 (科技版) -->
+            <div class="max-w-2xl mx-auto px-4">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-6 relative group hover:border-cyan-500/50 transition-colors duration-300">
+                    <!-- 裝飾角落 -->
+                    <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-cyan-500"></div>
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-cyan-500"></div>
+                    
+                    <p class="text-slate-300 text-sm md:text-base leading-loose font-mono text-left">
+                        <span class="text-cyan-400">const</span> <span class="text-purple-400">author</span> = <span class="text-green-400">'begin0808'</span>;<br>
+                        <span class="text-slate-500">// 我是熱愛寫程式的 begin0808</span><br>
+                        <span class="text-slate-500">// 初期使用Gemini Canvas + Antigravity 開發的</span><br>
+                        <span class="text-slate-500">// 目前以Claude/Gemini + Antigravity 為主。</span><br>
+                        console.<span class="text-yellow-400">log</span>(<span class="text-green-400">"真的超級有趣好玩！"</span>);<br>
+                        <span class="text-slate-500">// 歡迎大家不吝指教！ <i class="fa-solid fa-heart text-red-500 animate-pulse"></i></span>
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 格狀佈局容器 -->
+        <div class="space-y-16">
+
+            <!-- 第一區：生活小幫手 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-cyan-400 font-mono text-xl">> 01_Life_Helper</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">生活小幫手</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-cyan-500/50 to-transparent"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 臺灣氣象站 -->
+                    <a href="https://begin0808.github.io/weather/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f59e0b; --hover-glow: rgba(245, 158, 11, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-amber-500/10 flex items-center justify-center text-amber-500 text-2xl mr-4 group-hover:text-amber-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-amber-400 transition-colors">臺灣氣象站</h3>
+                                <p class="text-slate-500 text-sm mt-1">即時掌握天氣數據</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 小王子世界氣象 -->
+                    <a href="https://littleprince-weather.netlify.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #38bdf8; --hover-glow: rgba(56, 189, 248, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/10 flex items-center justify-center text-sky-500 text-2xl mr-4 group-hover:text-sky-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-earth-asia"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-400 transition-colors">小王子世界氣象</h3>
+                                <p class="text-slate-500 text-sm mt-1">全球氣候監測系統</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 停車雷達 (Offline: TDX額度超標) -->
+                    <a href="#" class="tech-card group block rounded-xl p-5 opacity-70" onclick="alert('抱歉，因TDX免費額度超標，暫不開放連結。'); return false;" style="--hover-color: #3b82f6; --hover-glow: rgba(59, 130, 246, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-blue-500/10 flex items-center justify-center text-blue-500 text-2xl mr-4">
+                                <i class="fa-solid fa-square-parking"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200">停車雷達 <span class="text-xs bg-slate-700 px-1 rounded ml-1 text-slate-400">Offline</span></h3>
+                                <p class="text-slate-500 text-sm mt-1">TDX免費額度超標</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 超速雷達 -->
+                    <a href="https://begin0808.github.io/speed-radar/speed_radar.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f43f5e; --hover-glow: rgba(244, 63, 94, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-rose-500/10 flex items-center justify-center text-rose-500 text-2xl mr-4 group-hover:text-rose-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-rose-400 transition-colors">超速雷達</h3>
+                                <p class="text-slate-500 text-sm mt-1">行車速度偵測模組</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 轉角遇到Ubike -->
+                    <a href="https://begin0808.github.io/ubike/readme.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #facc15; --hover-glow: rgba(250, 204, 21, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-yellow-500/10 flex items-center justify-center text-yellow-500 text-2xl mr-4 group-hover:text-yellow-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-bicycle"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-yellow-400 transition-colors">轉角遇到Ubike</h3>
+                                <p class="text-slate-500 text-sm mt-1">可以查詢鄰近ubike資訊</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 小王子翻譯機 -->
+                    <a href="#" class="tech-card group block rounded-xl p-5 opacity-70" onclick="alert('抱歉，因系統額度限制，暫不開放連結。'); return false;" style="--hover-color: #14b8a6; --hover-glow: rgba(20, 184, 166, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-teal-500/10 flex items-center justify-center text-teal-500 text-2xl mr-4">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200">小王子翻譯機 <span class="text-xs bg-slate-700 px-1 rounded ml-1 text-slate-400">Offline</span></h3>
+                                <p class="text-slate-500 text-sm mt-1">語言解碼核心 (限制中)</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：PDF轉高解析影像 -->
+                    <a href="https://begin0808.github.io/studio0808/4K.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #06b6d4; --hover-glow: rgba(6, 182, 212, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-2xl mr-4 group-hover:text-cyan-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-image"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">PDF轉高解析影像</h3>
+                                <p class="text-slate-500 text-sm mt-1">PDF或圖檔皆可轉換</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：PDF輕鬆解保全 -->
+                    <a href="https://begin0808.github.io/pdf_unlocker/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mr-4 group-hover:text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-unlock"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">PDF輕鬆解保全</h3>
+                                <p class="text-slate-500 text-sm mt-1">一鍵解除 PDF 密碼與限制</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：智行百岳ClimbSmart -->
+                    <a href="https://climbsmart.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-emerald-950/40 to-teal-900/40 border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mr-4 group-hover:text-emerald-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(16,185,129,0.5)]">
+                                <i class="fa-solid fa-mountain-sun"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-300 transition-colors flex items-center">
+                                    智行百岳ClimbSmart
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">臺灣百岳登山智慧助手</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：Studio0808 QR 百寶箱 -->
+                    <a href="https://begin0808.github.io/qrcode/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-[#335846]/55 to-[#1c1917]/80 border-[#56886e]/40 shadow-[0_0_15px_rgba(86,136,110,0.22)]" style="--hover-color: #76a38b; --hover-glow: rgba(118, 163, 139, 0.45);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-xl overflow-hidden mr-4 group-hover:scale-110 transition-transform shadow-[0_0_12px_rgba(86,136,110,0.4)] ring-1 ring-[#76a38b]/30 shrink-0">
+                                <svg class="w-full h-full" aria-hidden="true" viewBox="0 0 512 512">
+                                    <rect width="512" height="512" rx="112" fill="#335846"/>
+                                    <g transform="translate(86 169.376) scale(0.866)" fill="none" stroke="#ffffff" stroke-width="46">
+                                        <circle cx="100" cy="100" r="77"/>
+                                        <path d="M120 124L188 204"/>
+                                        <path d="M259 0V200"/>
+                                        <path d="M236 23H303A44.5 44.5 0 0 1 303 112H259"/>
+                                        <path d="M297 112L367.5 200"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-[#76a38b] transition-colors flex items-center">
+                                    Studio0808 QR 百寶箱
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">產生、美化、短網址與即時掃描</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：Meanwhile此刻的世界 -->
+                    <a href="https://meanwhile-cam.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-sky-950/40 to-blue-900/40 border-sky-500/30 shadow-[0_0_15px_rgba(56,189,248,0.2)]" style="--hover-color: #38bdf8; --hover-glow: rgba(56, 189, 248, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/20 flex items-center justify-center text-sky-400 text-2xl mr-4 group-hover:text-sky-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(56,189,248,0.5)]">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-300 transition-colors flex items-center">
+                                    Meanwhile此刻的世界
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">此刻你的心情如何呢？找個地方陪伴你</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：全球動物現場 Animalia Live -->
+                    <a href="https://animalia-live.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-amber-950/40 to-orange-900/40 border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]" style="--hover-color: #f59e0b; --hover-glow: rgba(245, 158, 11, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-2xl mr-4 group-hover:text-amber-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(245,158,11,0.5)]">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-amber-300 transition-colors flex items-center">
+                                    全球動物現場 Animalia Live
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">看看喜歡的動物們在做什麼</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：全球交通現場 Vehicula Live -->
+                    <a href="https://vehicula-live.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-cyan-950/40 to-blue-900/40 border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]" style="--hover-color: #06b6d4; --hover-glow: rgba(6, 182, 212, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mr-4 group-hover:text-cyan-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(6,182,212,0.5)]">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center">
+                                    全球交通現場 Vehicula Live
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">選一個現場，看看此刻誰正在起飛、進站、過閘</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：追寶-寶可夢列車在哪裡 -->
+                    <a href="https://pokemon-train.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-red-950/40 to-amber-950/40 border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]" style="--hover-color: #fbbf24; --hover-glow: rgba(251, 191, 36, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-2xl mr-4 group-hover:text-amber-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(245,158,11,0.5)]">
+                                <i class="fa-solid fa-train"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-amber-300 transition-colors flex items-center">
+                                    追寶-寶可夢列車在哪裡
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">臺鐵寶可夢彩繪列車即時位置追蹤</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：Studio0808 Guard防毒軟體 -->
+                    <a href="https://begin0808.github.io/studio0808-guard/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-emerald-950/40 to-cyan-950/40 border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mr-4 group-hover:text-emerald-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(16,185,129,0.5)] shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    Studio0808 Guard防毒軟體
+                                    <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono border border-emerald-500/30 animate-pulse">NEW</span>
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">輕量免驅動・零個資外洩開源 Windows 防毒</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：手機投影與電腦螢幕錄影 -->
+                    <a href="https://github.com/begin0808/QPhoneMirror/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-indigo-950/50 to-fuchsia-950/40 border-violet-500/35 shadow-[0_0_15px_rgba(167,139,250,0.2)]" style="--hover-color: #c084fc; --hover-glow: rgba(192, 132, 252, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-violet-500/20 flex items-center justify-center text-violet-300 text-2xl mr-4 group-hover:text-fuchsia-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(167,139,250,0.45)] shrink-0">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-purple-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    手機投影與電腦螢幕錄影
+                                    <span class="text-xs bg-violet-500/20 text-violet-300 px-2 py-0.5 rounded font-mono border border-violet-500/30 animate-pulse">NEW</span>
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">免費開源免安裝・Android／iOS 投影與螢幕錄影</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- 第二區：影音工具箱 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-fuchsia-400 font-mono text-xl">> 02_Video_Toolbox</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">影音工具箱</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-fuchsia-500/50 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 全能影音下載(單機版) -->
+                    <a href="https://begin0808.github.io/download/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #ef4444; --hover-glow: rgba(239, 68, 68, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-2xl mr-4 group-hover:text-red-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-download"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-red-400 transition-colors">
+                                    全能影音下載(單機版)
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">各大影音平台皆可</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- AI字幕工廠 -->
+                    <a href="https://begin0808.github.io/studio0808/Studio0808_AI_Subtitle.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mr-4 group-hover:text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-closed-captioning"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">
+                                    AI字幕工廠(單機版)
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">字幕生成與雙語翻譯</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 專業混音室(單機版) -->
+                    <a href="https://begin0808.github.io/studio0808/Studio0808_Professional_Mixer.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #d946ef; --hover-glow: rgba(217, 70, 239, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-fuchsia-500/10 flex items-center justify-center text-fuchsia-500 text-2xl mr-4 group-hover:text-fuchsia-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-fuchsia-400 transition-colors">
+                                    專業混音室(單機版)
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">音頻合成 MV 系統</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：AI影音工作站 -->
+                    <a href="https://begin0808.github.io/studio0808_video/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-indigo-900/40 to-fuchsia-900/40 border-indigo-500/30 shadow-[0_0_15px_rgba(99,102,241,0.2)]" style="--hover-color: #818cf8; --hover-glow: rgba(129, 140, 248, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-2xl mr-4 group-hover:text-indigo-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(99,102,241,0.5)]">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-indigo-300 transition-colors flex items-center">
+                                    AI影音工作站
+                                    <i class="fa-solid fa-fire text-red-500 text-sm ml-2 animate-pulse" title="超級熱門"></i>
+                                    <i class="fa-solid fa-fire text-red-500 text-sm ml-1 animate-pulse" title="超級熱門"></i>
+                                    <i class="fa-solid fa-fire text-red-500 text-sm ml-1 animate-pulse" title="超級熱門"></i>
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">一站式影音處理平台</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：VoxCPM2語音合成 -->
+                    <a href="https://begin0808.github.io/VoxCPM2" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-fuchsia-950/40 to-pink-900/40 border-fuchsia-500/30 shadow-[0_0_15px_rgba(217,70,239,0.2)]" style="--hover-color: #d946ef; --hover-glow: rgba(217, 70, 239, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-fuchsia-500/20 flex items-center justify-center text-fuchsia-400 text-2xl mr-4 group-hover:text-fuchsia-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(217,70,239,0.5)]">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-fuchsia-300 transition-colors flex items-center">
+                                    VoxCPM2語音合成
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">聲音複製與 AI 語音合成</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：外掛即時雙語字幕(輕量版) -->
+                    <a href="https://begin0808.github.io/LiveCaption/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-sky-950/40 to-indigo-900/40 border-sky-500/30 shadow-[0_0_15px_rgba(56,189,248,0.2)]" style="--hover-color: #38bdf8; --hover-glow: rgba(56, 189, 248, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/20 flex items-center justify-center text-sky-400 text-2xl mr-4 group-hover:text-sky-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(56,189,248,0.5)]">
+                                <i class="fa-solid fa-closed-captioning"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-300 transition-colors flex items-center">
+                                    外掛即時雙語字幕(輕量版)
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">網頁與影片即時雙語字幕</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：外掛即時雙語字幕(全球版) -->
+                    <a href="https://begin0808.github.io/LiveCaption_Global/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-cyan-950/40 to-blue-900/40 border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]" style="--hover-color: #06b6d4; --hover-glow: rgba(6, 182, 212, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mr-4 group-hover:text-cyan-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(6,182,212,0.5)]">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center">
+                                    外掛即時雙語字幕(全球版)
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">支援全球多國語言即時字幕</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- 第三區：心靈小幫手 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-pink-400 font-mono text-xl">> 03_Soul_Resonance</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">心靈小幫手</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-pink-500/50 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 賀卡工坊 -->
+                    <a href="https://penguin-cardmaker.netlify.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #ec4899; --hover-glow: rgba(236, 72, 153, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-pink-500/10 flex items-center justify-center text-pink-500 text-2xl mr-4 group-hover:text-pink-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-pink-400 transition-colors">賀卡工坊</h3>
+                                <p class="text-slate-500 text-sm mt-1">專屬賀卡自動發送</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 彩虹卡療癒站 -->
+                    <a href="#" class="tech-card group block rounded-xl p-5 opacity-70" onclick="alert('抱歉，此為校內系統，不開放外部連結。'); return false;" style="--hover-color: #a855f7; --hover-glow: rgba(168, 85, 247, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-purple-500/10 flex items-center justify-center text-purple-500 text-2xl mr-4">
+                                <i class="fa-solid fa-rainbow"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200">彩虹卡療癒站 <span class="text-xs bg-slate-700 px-1 rounded ml-1 text-slate-400">Private</span></h3>
+                                <p class="text-slate-500 text-sm mt-1">心靈指引校準 (內部)</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 輔導預約系統 -->
+                    <a href="https://tntcsh-counseling.web.app/manual.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f97316; --hover-glow: rgba(249, 115, 22, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-orange-500/10 flex items-center justify-center text-orange-500 text-2xl mr-4 group-hover:text-orange-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-orange-400 transition-colors">輔導預約系統</h3>
+                                <p class="text-slate-500 text-sm mt-1">專業諮詢排程 (學校內部系統)</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：手繪月曆 -->
+                    <a href="https://begin0808.github.io/calendar/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #0ea5e9; --hover-glow: rgba(14, 165, 233, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/10 flex items-center justify-center text-sky-500 text-2xl mr-4 group-hover:text-sky-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-400 transition-colors">手繪月曆</h3>
+                                <p class="text-slate-500 text-sm mt-1">Hand-drawn Calendar</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：500碗臺南美食地圖 -->
+                    <a href="https://tainan500.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f43f5e; --hover-glow: rgba(244, 63, 94, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-rose-500/10 flex items-center justify-center text-rose-500 text-2xl mr-4 group-hover:text-rose-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-rose-400 transition-colors">500碗臺南美食地圖</h3>
+                                <p class="text-slate-500 text-sm mt-1">在地美食指南與定位地圖</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：500碗高雄美食地圖 -->
+                    <a href="https://kaohsiung500.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f97316; --hover-glow: rgba(249, 115, 22, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-orange-500/10 flex items-center justify-center text-orange-500 text-2xl mr-4 group-hover:text-orange-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-orange-400 transition-colors">500碗高雄美食地圖</h3>
+                                <p class="text-slate-500 text-sm mt-1">高雄在地美食指南與定位地圖</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：500碗臺灣美食地圖 -->
+                    <a href="https://taiwan500.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-rose-950/40 to-orange-900/40 border-rose-500/30 shadow-[0_0_15px_rgba(244,63,94,0.2)]" style="--hover-color: #f43f5e; --hover-glow: rgba(244, 63, 94, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-rose-500/20 flex items-center justify-center text-rose-400 text-2xl mr-4 group-hover:text-rose-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(244,63,94,0.5)]">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-rose-300 transition-colors flex items-center">
+                                    500碗臺灣美食地圖
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">臺灣在地美食指南與定位地圖</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：2026米其林必比登臺灣美食地圖 -->
+                    <a href="https://michelin-taiwan.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-red-950/40 to-amber-900/40 border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.2)]" style="--hover-color: #ef4444; --hover-glow: rgba(239, 68, 68, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-red-500/20 flex items-center justify-center text-red-400 text-2xl mr-4 group-hover:text-red-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(239,68,68,0.5)]">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-red-300 transition-colors flex items-center">
+                                    2026米其林必比登臺灣美食地圖
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">臺灣米其林必比登推介美食地圖</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- 第四區：教學實驗室 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-indigo-400 font-mono text-xl">> 04_Dev_Laboratory</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">教學實驗室</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-indigo-500/50 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- React網站開發 -->
+                    <a href="https://begin0808.github.io/react-web/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #6366f1; --hover-glow: rgba(99, 102, 241, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-500 text-2xl mr-4 group-hover:text-indigo-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-react"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-indigo-400 transition-colors">React 網站開發</h3>
+                                <p class="text-slate-500 text-sm mt-1">Frontend 互動實驗</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- MQTT學習網 -->
+                    <a href="https://begin0808.github.io/mqtt-lab/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #06b6d4; --hover-glow: rgba(6, 182, 212, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-2xl mr-4 group-hover:text-cyan-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">MQTT 學習網</h3>
+                                <p class="text-slate-500 text-sm mt-1">IoT 通訊協定測試</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- ESP32學習網 -->
+                    <a href="https://begin0808.github.io/esp32-lab/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mr-4 group-hover:text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">ESP32 學習網</h3>
+                                <p class="text-slate-500 text-sm mt-1">嵌入式系統實作</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- NODE-RED學習網 -->
+                    <a href="https://begin0808.github.io/node-red/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #ef4444; --hover-glow: rgba(239, 68, 68, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-2xl mr-4 group-hover:text-red-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-red-400 transition-colors">NODE-RED 學習網</h3>
+                                <p class="text-slate-500 text-sm mt-1">Flow-based 程式設計</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：機構模擬 -->
+                    <a href="https://gemini.google.com/share/dd5237f45222" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #fb923c; --hover-glow: rgba(251, 146, 60, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-orange-500/10 flex items-center justify-center text-orange-500 text-2xl mr-4 group-hover:text-orange-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-bezier-curve"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-orange-400 transition-colors">機構模擬</h3>
+                                <p class="text-slate-500 text-sm mt-1">Mechanism Simulation</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：齒輪產生器 -->
+                    <a href="https://gemini.google.com/share/2f8cdb7f6e8c" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #facc15; --hover-glow: rgba(250, 204, 21, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-yellow-500/10 flex items-center justify-center text-yellow-500 text-2xl mr-4 group-hover:text-yellow-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gear"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-yellow-400 transition-colors">齒輪產生器</h3>
+                                <p class="text-slate-500 text-sm mt-1">Gear Generator Tool</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：班級座位隨機排列 -->
+                    <a href="https://begin0808.github.io/seatings/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #2dd4bf; --hover-glow: rgba(45, 212, 191, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-teal-500/10 flex items-center justify-center text-teal-500 text-2xl mr-4 group-hover:text-teal-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-teal-400 transition-colors">班級座位隨機排列</h3>
+                                <p class="text-slate-500 text-sm mt-1">Classroom Seating Utility</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：學習歷程PDF瘦身神器 -->
+                    <a href="https://begin0808.github.io/studio0808/pdf4mbYes.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f43f5e; --hover-glow: rgba(244, 63, 94, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-rose-500/10 flex items-center justify-center text-rose-500 text-2xl mr-4 group-hover:text-rose-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-rose-400 transition-colors">學習歷程PDF瘦身神器</h3>
+                                <p class="text-slate-500 text-sm mt-1">PDF File Compressor</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：學習歷程影音瘦身站 -->
+                    <a href="https://begin0808.github.io/video10mb/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #8b5cf6; --hover-glow: rgba(139, 92, 246, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-violet-500/10 flex items-center justify-center text-violet-500 text-2xl mr-4 group-hover:text-violet-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-video"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-violet-400 transition-colors">學習歷程影音瘦身站</h3>
+                                <p class="text-slate-500 text-sm mt-1">Video Compression Tool</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 全端點餐系統 (移至教學實驗室) -->
+                    <a href="https://begin0808.github.io/order-system/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f97316; --hover-glow: rgba(249, 115, 22, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-orange-500/10 flex items-center justify-center text-orange-500 text-2xl mr-4 group-hover:text-orange-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-orange-400 transition-colors">全端點餐系統</h3>
+                                <p class="text-slate-500 text-sm mt-1">線上點餐與訂單管理</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：設備線上報修系統 -->
+                    <a href="https://begin0808.github.io/repair/docs/user-guide.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f59e0b; --hover-glow: rgba(245, 158, 11, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-amber-500/10 flex items-center justify-center text-amber-500 text-2xl mr-4 group-hover:text-amber-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-amber-400 transition-colors">設備線上報修系統</h3>
+                                <p class="text-slate-500 text-sm mt-1">Equipment Repair System</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：可愛隨機抽籤 -->
+                    <a href="https://begin0808.github.io/studio0808/lottery.html" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #ec4899; --hover-glow: rgba(236, 72, 153, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-pink-500/10 flex items-center justify-center text-pink-500 text-2xl mr-4 group-hover:text-pink-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-pink-400 transition-colors">可愛隨機抽籤</h3>
+                                <p class="text-slate-500 text-sm mt-1">Cute Random Draw Tool</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：S20智慧插座教學 -->
+                    <a href="https://begin0808.github.io/sonoff_s20/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #0ea5e9; --hover-glow: rgba(14, 165, 233, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/10 flex items-center justify-center text-sky-500 text-2xl mr-4 group-hover:text-sky-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-plug"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-400 transition-colors">S20智慧插座教學</h3>
+                                <p class="text-slate-500 text-sm mt-1">Smart Plug IoT Tutorial</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：GitHub 熱門開源專案 -->
+                    <a href="https://begin0808.github.io/github-hot/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #a855f7; --hover-glow: rgba(168, 85, 247, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-purple-500/10 flex items-center justify-center text-purple-500 text-2xl mr-4 group-hover:text-purple-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-purple-400 transition-colors flex items-center">
+                                    GitHub 熱門開源專案
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">Trending Open Source Projects</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：描線工坊 -->
+                    <a href="https://vector-line.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #14b8a6; --hover-glow: rgba(20, 184, 166, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-teal-500/10 flex items-center justify-center text-teal-400 text-2xl mr-4 group-hover:text-teal-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-teal-300 transition-colors">
+                                    描線工坊
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">將圖片轉換為雷雕/雷切專用 SVG 線條</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：國中小排課調代課開源系統 -->
+                    <a href="https://github.com/begin0808/Course_Scheduling_System" target="_blank" class="tech-card group block rounded-xl p-5 bg-gradient-to-r from-blue-950/40 to-indigo-900/40 border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.2)]" style="--hover-color: #60a5fa; --hover-glow: rgba(96, 165, 250, 0.5);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-blue-500/20 flex items-center justify-center text-blue-400 text-2xl mr-4 group-hover:text-blue-300 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(59,130,246,0.5)]">
+                                <i class="fa-solid fa-calendar-week"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-blue-300 transition-colors flex items-center">
+                                    國中小排課調代課開源系統
+                                </h3>
+                                <p class="text-slate-400 text-sm mt-1">開源自架・智慧排課與調代課系統</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：運用Gemini於K12教育 -->
+                    <a href="https://begin0808.github.io/Gemini_K12Education100/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #818cf8; --hover-glow: rgba(129, 140, 248, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-2xl mr-4 group-hover:text-indigo-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-indigo-300 transition-colors flex items-center">
+                                    運用Gemini於K12教育
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">100+ 種教學實戰指南與提示詞庫</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：南大附中3D校園導覽 -->
+                    <a href="https://begin0808.github.io/3Dtntcsh/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #38bdf8; --hover-glow: rgba(56, 189, 248, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-sky-500/10 flex items-center justify-center text-sky-400 text-2xl mr-4 group-hover:text-sky-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-street-view"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-sky-300 transition-colors flex items-center">
+                                    南大附中3D校園導覽
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">3D 互動校園導覽地圖與實境漫步</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：南大附中探索群島 -->
+                    <a href="https://tntcshisland.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #14b8a6; --hover-glow: rgba(20, 184, 166, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-teal-500/10 flex items-center justify-center text-teal-400 text-2xl mr-4 group-hover:text-teal-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-teal-300 transition-colors flex items-center">
+                                    南大附中探索群島
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">3D 互動小島學程特色導覽與測驗</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：ESP32 Lab MicroPython 版 -->
+                    <a href="https://begin0808.github.io/esp32Lab/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-2xl mr-4 group-hover:text-emerald-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    ESP32 Lab MicroPython 版
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">免安裝免編譯・瀏覽器即開即寫直接燒錄</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：ESP32 Lab Arduino 版 -->
+                    <a href="https://esp32-lab-c.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #06b6d4; --hover-glow: rgba(6, 182, 212, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mr-4 group-hover:text-cyan-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    ESP32 Lab Arduino 版
+                                    <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono border border-amber-500/30">校內限定</span>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">雲端 Cloud Run 編譯・免裝環境寫 Arduino C++</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：RustGIS 臺灣教學網 -->
+                    <a href="https://begin0808.github.io/RustGIS-TW/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f97316; --hover-glow: rgba(249, 115, 22, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-orange-500/10 flex items-center justify-center text-orange-400 text-2xl mr-4 group-hover:text-orange-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-orange-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    RustGIS 臺灣教學網
+                                    <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded font-mono border border-orange-500/30 animate-pulse">NEW</span>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">次世代開源 GIS・繁體中文教學與臺灣範例資料</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：橋梁結構設計師 -->
+                    <a href="https://begin0808.github.io/BridgeDesigner_TW/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #3b82f6; --hover-glow: rgba(59, 130, 246, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-blue-500/10 flex items-center justify-center text-blue-400 text-2xl mr-4 group-hover:text-blue-300 group-hover:scale-110 transition-transform shrink-0">
+                                <i class="fa-solid fa-bridge"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-blue-300 transition-colors flex items-center flex-wrap gap-1.5">
+                                    橋梁結構設計師
+                                    <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono border border-blue-500/30 animate-pulse">NEW</span>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">ASCE 橋梁設計軟體非官方繁中版（原作者知悉並支持）</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- 第五區：財經觀測站 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-emerald-400 font-mono text-xl">> 05_Finance_Hub</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">財經觀測站</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-emerald-500/50 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 加密貨幣即時觀測儀 -->
+                    <a href="https://crypto-insight-iota.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #10b981; --hover-glow: rgba(16, 185, 129, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mr-4 group-hover:text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-emerald-400 transition-colors flex items-center">
+                                    加密貨幣即時觀測儀
+                                    <i class="fa-solid fa-fire text-red-500 text-sm ml-2 animate-pulse" title="熱門"></i>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">Crypto Insight Live</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 量化策略實驗室 -->
+                    <a href="https://quantrich-edu.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #6366f1; --hover-glow: rgba(99, 102, 241, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-500 text-2xl mr-4 group-hover:text-indigo-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-indigo-400 transition-colors flex items-center">
+                                    量化策略實驗室
+                                    <i class="fa-solid fa-fire text-red-500 text-sm ml-2 animate-pulse" title="熱門"></i>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">Quant Strategy Lab</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- 第六區：遊戲FUN輕鬆 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-lime-400 font-mono text-xl">> 06_Game_Zone</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">遊戲FUN輕鬆</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-lime-500/50 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 水果麻ㄚ台 -->
+                    <a href="https://gemini.google.com/share/8e7ba7a093ba" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #84cc16; --hover-glow: rgba(132, 204, 22, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-lime-500/10 flex items-center justify-center text-lime-500 text-2xl mr-4 group-hover:text-lime-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-lemon"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-lime-400 transition-colors">水果麻ㄚ台</h3>
+                                <p class="text-slate-500 text-sm mt-1">Retro 復古模擬器</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 1942 -->
+                    <a href="https://gemini.google.com/share/3161b5b765dc" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #e4e4e7; --hover-glow: rgba(228, 228, 231, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-zinc-500/10 flex items-center justify-center text-zinc-400 text-2xl mr-4 group-hover:text-white group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-jet-fighter"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-white transition-colors">1942</h3>
+                                <p class="text-slate-500 text-sm mt-1">Classic 空戰射擊</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 俄羅斯方塊 -->
+                    <a href="https://gemini.google.com/share/b7178bedd6fb" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #8b5cf6; --hover-glow: rgba(139, 92, 246, 0.2);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-violet-500/10 flex items-center justify-center text-violet-500 text-2xl mr-4 group-hover:text-violet-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-violet-400 transition-colors">俄羅斯方塊</h3>
+                                <p class="text-slate-500 text-sm mt-1">Logic 邏輯演算挑戰</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 新增：馬戲團小丑查理 -->
+                    <a href="https://circus-studio0808.vercel.app/" target="_blank" class="tech-card group block rounded-xl p-5" style="--hover-color: #f43f5e; --hover-glow: rgba(244, 63, 94, 0.25);">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded bg-rose-500/10 flex items-center justify-center text-rose-500 text-2xl mr-4 group-hover:text-rose-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 group-hover:text-rose-400 transition-colors flex items-center flex-wrap gap-1.5">
+                                    馬戲團小丑查理
+                                    <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded font-mono border border-rose-500/30 animate-pulse">NEW</span>
+                                </h3>
+                                <p class="text-slate-500 text-sm mt-1">Retro 經典馬戲團網頁復刻版</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            
+            <!-- [已隱藏] 意見回饋區塊 (因作者改採 Email 收信，暫時隱藏表單) -->
+            <section class="hidden" style="display: none;" aria-hidden="true">
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-teal-400 font-mono text-xl">> 07_Feedback_System</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">意見回饋</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-teal-500/50 to-transparent"></div>
+                </div>
+                
+                <div class="tech-card rounded-xl p-8 relative overflow-hidden max-w-2xl mx-auto" style="--hover-color: #2dd4bf; --hover-glow: rgba(45, 212, 191, 0.2);">
+                    <div class="flex flex-col gap-8">
+                        
+                        <!-- 上方：說明文字 (原左側) -->
+                        <div class="flex flex-col justify-center text-center">
+                            <div class="mb-4">
+                                <p class="text-slate-400 text-lg leading-relaxed">
+                                    您的寶貴數據將協助 <span class="text-teal-400 font-mono">System.upgrade()</span>。<br>
+                                    無論是 Bug 回報、新功能許願，或是單純的鼓勵，都非常感謝您！
+                                </p>
+                            </div>
+                            <div class="bg-slate-800/50 p-4 rounded-lg border border-slate-700 font-mono text-xs text-teal-400/80 mx-auto inline-block text-left w-full max-w-xs">
+                                <p>> Status: Listening...</p>
+                                <p>> Protocol: Secure</p>
+                                <p>> Latency: 24ms</p>
+                            </div>
+                        </div>
+
+                        <!-- 下方：自定義表單 (原右側) -->
+                        <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-700/50 relative">
+                            <!-- 載入中遮罩 -->
+                            <div id="loading-overlay" class="absolute inset-0 bg-slate-900/90 z-20 hidden flex-col items-center justify-center text-teal-400">
+                                <i class="fa-solid fa-circle-notch fa-spin text-4xl mb-3"></i>
+                                <span class="font-mono animate-pulse">Transmitting Data...</span>
+                            </div>
+
+                            <!-- 成功訊息遮罩 -->
+                            <div id="success-overlay" class="absolute inset-0 bg-slate-900/95 z-20 hidden flex-col items-center justify-center text-center p-6">
+                                <div class="w-16 h-16 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 text-3xl mb-4 border border-teal-500/50 shadow-[0_0_20px_rgba(45,212,191,0.3)]">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">傳送建議已成功</h3>
+                                <p class="text-slate-400 text-sm mb-4"></p>
+                                <button onclick="resetForm()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-teal-400 rounded border border-teal-500/30 transition-colors font-mono text-sm">
+                                    > 傳送下一筆
+                                </button>
+                            </div>
+
+                            <form id="techForm" class="space-y-4">
+                                <!-- 姓名 -->
+                                <div class="relative group">
+                                    <label class="text-sm font-mono text-teal-400 font-bold mb-1 block group-focus-within:text-teal-300 transition-colors">user.name (姓名) *</label>
+                                    <input type="text" name="name" 
+                                        class="w-full bg-slate-800/50 border-b-2 border-slate-600 text-white px-3 py-2 outline-none focus:border-teal-500 focus:bg-slate-800 transition-all placeholder-slate-600"
+                                        placeholder="您的稱呼">
+                                </div>
+
+                                <!-- 信箱 -->
+                                <div class="relative group">
+                                    <label class="text-sm font-mono text-teal-400 font-bold mb-1 block group-focus-within:text-teal-300 transition-colors">user.email (信箱)</label>
+                                    <input type="email" name="email"
+                                        class="w-full bg-slate-800/50 border-b-2 border-slate-600 text-white px-3 py-2 outline-none focus:border-teal-500 focus:bg-slate-800 transition-all placeholder-slate-600"
+                                        placeholder="聯絡信箱 (選填)">
+                                </div>
+
+                                <!-- 類型選擇 -->
+                                <div class="relative group">
+                                    <label class="text-sm font-mono text-teal-400 font-bold mb-1 block group-focus-within:text-teal-300 transition-colors">data.type (類型)</label>
+                                    <select name="type" 
+                                        class="w-full bg-slate-800/50 border-b-2 border-slate-600 text-white px-3 py-2 outline-none focus:border-teal-500 focus:bg-slate-800 transition-all appearance-none cursor-pointer">
+                                        <option value="鼓勵與支持">鼓勵與支持 (Support)</option>
+                                        <option value="功能許願">功能許願 (Feature Request)</option>
+                                        <option value="Bug回報">Bug 回報 (Bug Report)</option>
+                                        <option value="其他">其他 (Other)</option>
+                                    </select>
+                                    <div class="absolute right-3 bottom-3 text-slate-500 pointer-events-none">
+                                        <i class="fa-solid fa-caret-down"></i>
+                                    </div>
+                                </div>
+
+                                <!-- 訊息內容 -->
+                                <div class="relative group">
+                                    <label class="text-sm font-mono text-teal-400 font-bold mb-1 block group-focus-within:text-teal-300 transition-colors">data.payload (內容) *</label>
+                                    <textarea name="message" rows="4" 
+                                        class="w-full bg-slate-800/50 border-b-2 border-slate-600 text-white px-3 py-2 outline-none focus:border-teal-500 focus:bg-slate-800 transition-all placeholder-slate-600 resize-none"
+                                        placeholder="請輸入您的訊息..."></textarea>
+                                </div>
+
+                                <!-- 送出按鈕 -->
+                                <button type="submit" class="w-full mt-4 py-3 bg-teal-600 hover:bg-teal-500 text-white font-bold tracking-wider transition-all shadow-[0_0_15px_rgba(13,148,136,0.3)] hover:shadow-[0_0_25px_rgba(20,184,166,0.5)] flex items-center justify-center gap-2 group">
+                                    <span>確認送出</span>
+                                    <i class="fa-solid fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第七區：請我喝杯咖啡 (贊助支持) -->
+            <section id="sponsor-section" class="scroll-mt-10">
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-amber-400 font-mono text-xl">> 07_Support_Me</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">贊助支持</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-amber-500/50 to-transparent"></div>
+                </div>
+
+                <div id="sponsor-card" class="tech-card rounded-xl p-6 md:p-8 relative overflow-hidden transition-all duration-500" style="--hover-color: #f59e0b; --hover-glow: rgba(245, 158, 11, 0.25);">
+                    <!-- 裝飾角落 -->
+                    <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-amber-400"></div>
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-amber-400"></div>
+                    <div class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-amber-400/40"></div>
+                    <div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-amber-400/40"></div>
+
+                    <!-- 頂部標題與主說明 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-8">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400/20 to-yellow-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-4xl shrink-0 shadow-[0_0_25px_rgba(245,158,11,0.25)] group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <div class="text-center md:text-left flex-1">
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+                                <h3 class="text-2xl md:text-3xl font-black text-white tracking-tight">☕ 請我喝杯咖啡</h3>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Buy Me a Coffee</span>
+                            </div>
+                            <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-2">
+                                <strong class="text-amber-300 font-semibold">Buy Me a Coffee</strong> 是全球超過百萬創作者使用的知名贊助平台。
+                            </p>
+                            <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                                金流全權由國際金融巨頭 <span class="text-sky-400 font-medium">Stripe</span> 安全加密處理（支援 Apple Pay / Google Pay / 國際信用卡），無需註冊帳號，且預設皆為<span class="text-amber-200 underline decoration-amber-400/50 underline-offset-4">單次贊助</span>，絕無自動續扣或個人卡號資料外洩的疑慮喔！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 三大特色亮點卡片 (Grid) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <!-- 亮點 1: 金額自由 -->
+                        <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl p-4 hover:border-amber-400/40 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <h4 class="font-bold text-white">金額自由</h4>
+                            </div>
+                            <p class="text-slate-400 text-xs md:text-sm leading-relaxed">
+                                頁面右側可自由輸入任意金額，最低只要 <span class="text-amber-300 font-mono font-bold">$1 美金</span>（約台幣 30 幾元）。
+                            </p>
+                        </div>
+
+                        <!-- 亮點 2: 付款便利 -->
+                        <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl p-4 hover:border-amber-400/40 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                </div>
+                                <h4 class="font-bold text-white">付款便利</h4>
+                            </div>
+                            <p class="text-slate-400 text-xs md:text-sm leading-relaxed">
+                                支援信用卡（Visa / MasterCard / JCB）以及 Apple Pay / Google Pay 快速支付。
+                            </p>
+                        </div>
+
+                        <!-- 亮點 3: 免註冊 -->
+                        <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl p-4 hover:border-amber-400/40 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <h4 class="font-bold text-white">免註冊帳號</h4>
+                            </div>
+                            <p class="text-slate-400 text-xs md:text-sm leading-relaxed">
+                                填寫暱稱與想對作者說的話即可直接送出贊助，無需註冊帳號！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 行動呼籲 (按鈕 + QR Code) -->
+                    <div class="bg-gradient-to-r from-amber-950/30 via-slate-900/70 to-slate-900/80 border border-amber-500/30 rounded-xl p-5 md:p-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+                        <div class="flex-1 text-center lg:text-left">
+                            <div class="text-xs font-mono text-amber-400 mb-1 tracking-wider">> SPONSOR_LINK_READY</div>
+                            <h4 class="text-lg md:text-xl font-bold text-white mb-2">立即前往贊助頁面</h4>
+                            <p class="text-slate-400 text-xs md:text-sm mb-4">點擊下方按鈕前往 Buy Me a Coffee，或直接掃描右側 QR Code 用手機快速贊助！</p>
+                            
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                <!-- 官方風黃色按鈕 -->
+                                <a href="https://buymeacoffee.com/studio0808" target="_blank" rel="noopener noreferrer" 
+                                   class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm md:text-base shadow-[0_0_20px_rgba(251,191,36,0.4)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                    <i class="fa-solid fa-mug-hot text-lg"></i>
+                                    <span>Buy me a coffee</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                            <div class="mt-3 text-[12px] font-mono text-slate-500">
+                                🔗 贊助網址：<a href="https://buymeacoffee.com/studio0808" target="_blank" rel="noopener noreferrer" class="text-amber-400/90 hover:text-amber-300 underline underline-offset-2">https://buymeacoffee.com/studio0808</a>
+                            </div>
+                        </div>
+
+                        <!-- 手機掃描 QR Code 區塊 -->
+                        <div class="flex flex-col items-center shrink-0 bg-slate-950/80 border border-slate-700/80 p-3.5 rounded-xl shadow-inner">
+                            <div class="bg-white p-2 rounded-lg shadow-md mb-2">
+                                <img src="BuyMeACoffee.png" 
+                                     alt="Buy Me a Coffee QR Code" 
+                                     width="120" 
+                                     height="120" 
+                                     class="block rounded"
+                                     loading="lazy">
+                            </div>
+                            <span class="text-[11px] font-mono text-amber-400/90 flex items-center gap-1">
+                                <i class="fa-solid fa-mobile-screen"></i> 手機掃碼秒付
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 結尾感謝語 -->
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 text-center">
+                        <p class="text-slate-300 text-sm md:text-base font-medium flex items-center justify-center gap-2 flex-wrap">
+                            <span>再次感謝每一位使用軟體與支持我的朋友！</span>
+                            <span class="text-xl">🙇‍♂️</span>
+                            <span class="text-amber-400 font-mono text-xs border border-amber-400/30 px-2 py-0.5 rounded-full bg-amber-400/10">THANK_YOU</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第八區：關於作者 -->
+            <section>
+                <div class="flex items-center gap-4 mb-8 border-b border-slate-800 pb-2">
+                    <span class="text-blue-400 font-mono text-xl">> 08_About_Author</span>
+                    <h2 class="text-2xl font-bold text-white hidden md:block">關於作者</h2>
+                    <div class="flex-grow h-px bg-gradient-to-r from-blue-500/50 to-transparent"></div>
+                </div>
+
+                <div class="tech-card rounded-xl p-8 relative overflow-hidden" style="--hover-color: #3b82f6; --hover-glow: rgba(59, 130, 246, 0.2);">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <!-- 左側：圖示 -->
+                        <div class="w-32 h-32 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 text-5xl border-2 border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.3)] shrink-0">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        
+                        <!-- 右側：文字介紹 -->
+                        <div class="flex-1 text-center md:text-left">
+                            <h3 class="text-2xl font-bold text-white mb-2">誰是 begin0808？</h3>
+                            <div class="inline-block px-3 py-1 rounded bg-blue-900/50 border border-blue-500/30 text-blue-300 text-sm font-mono mb-4">
+                                南大附中生活科技老師。
+                            </div>
+                            <p class="text-slate-400 text-lg leading-relaxed mb-4">
+                                興趣廣泛，唱歌、電影、追劇、園藝、旅遊、羽球、程式、美食...通通都愛。
+                            </p>
+                            <!-- 寫信聯絡我按鈕 -->
+                            <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=begin0808@gmail.com" target="_blank" rel="noopener noreferrer" 
+                                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/90 border border-blue-500/40 text-blue-300 hover:text-white font-mono text-sm transition-all shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <span>✉ 寫信聯絡我 (begin0808@gmail.com)</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 頁尾 -->
+        <footer class="text-center mt-20 text-slate-500 text-sm border-t border-slate-800 pt-8 font-mono flex flex-col items-center gap-2">
+            <!-- 造訪計數器 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/40 border border-slate-700/50 text-xs text-slate-400 shadow-sm mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span id="visitor-count-text">歡迎光臨，即時統計載入中...</span>
+            </div>
+            <p class="mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                <span>© 2026 Studio0808 智造實驗室. All rights reserved.</span>
+                <span class="inline-flex items-center gap-2">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=begin0808@gmail.com" target="_blank" class="text-cyan-400 hover:text-cyan-300 transition-colors">✉ 寫信給我</a>
+                    <a href="https://www.facebook.com/begin.li.1/" target="_blank" rel="noopener noreferrer" class="text-[#1877f2] hover:text-[#3b82f6] transition-all transform hover:scale-110 inline-flex items-center text-lg leading-none" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </span>
+            </p>
+            <p class="text-xs opacity-70">
+                <span class="text-cyan-500">System.Status</span>: <span class="text-green-500">Online</span> | 
+                Made with <i class="fa-solid fa-heart text-red-500 mx-1"></i> & 
+                <span class="text-blue-400"><i class="fa-solid fa-code"></i></span>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- 表單處理腳本 -->
+    <script>
+        // *** 重要：請將下方的 URL 替換為您從 Apps Script 部署後取得的 Web App URL ***
+        // 範例：'https://script.google.com/macros/s/AKfycbx.../exec'
+        // 注意：每次修改 GAS 程式碼後，必須在 GAS 部署頁面選擇「建立新版本 (New version)」，網址可能會改變。
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbz_3wyVbX_ZL7mRdDIsc6N5dfRnWddJoCFJZ9D9vKrJZfY47KDOd_QC0PP4q919sMX-hw/exec';
+
+        const form = document.getElementById('techForm');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const successOverlay = document.getElementById('success-overlay');
+
+        if (form) {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                
+                // 檢查是否已設定 URL
+                if (scriptURL.includes('請將您的')) {
+                    alert('系統警告：尚未設定後端 API 連結。請檢查 index.html 中的 scriptURL 變數。');
+                    return;
+                }
+
+                // 抓取並顯示即將傳送的資料 (除錯用)
+                const formData = new FormData(form);
+                console.log('--- 準備傳送資料 ---');
+                for (let [key, value] of formData.entries()) {
+                    console.log(`${key}: ${value}`);
+                }
+
+                // 顯示載入動畫
+                if (loadingOverlay) loadingOverlay.style.display = 'flex';
+
+                fetch(scriptURL, {
+                    method: 'POST',
+                    body: formData,
+                    // 使用 no-cors 模式以避免跨域問題 (Google Script 的限制)
+                    // 雖然 no-cors 不會回傳 JSON，但可以成功送出資料
+                    mode: 'no-cors'
+                })
+                .then(response => {
+                    // 隱藏載入，顯示成功
+                    console.log('請求已發送 (no-cors 模式不保證接收成功，請確認 GAS 後端版本)');
+                    if (loadingOverlay) loadingOverlay.style.display = 'none';
+                    if (successOverlay) successOverlay.style.display = 'flex';
+                    // 清空表單
+                    form.reset();
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    if (loadingOverlay) loadingOverlay.style.display = 'none';
+                    alert('系統錯誤：資料傳輸失敗，請稍後再試。');
+                });
+            });
+        }
+
+        function resetForm() {
+            successOverlay.style.display = 'none';
+        }
+
+        // Dynamically append target link URL to each card
+        function initCardUrls() {
+            document.querySelectorAll('a.tech-card').forEach(card => {
+                const href = card.getAttribute('href');
+                if (href && href !== '#') {
+                    const textContainer = card.querySelector('.flex.items-start > div:last-child');
+                    if (textContainer) {
+                        const urlDiv = document.createElement('div');
+                        urlDiv.className = 'text-[11px] text-slate-500/80 font-mono mt-1.5 break-all opacity-80 group-hover:text-slate-400 transition-colors';
+                        urlDiv.textContent = href;
+                        textContainer.appendChild(urlDiv);
+                    }
+                }
+            });
+        }
+
+        // GoatCounter Visitor Counter
+        function initVisitorCounter() {
+            const visitorText = document.getElementById('visitor-count-text');
+            if (!visitorText) return;
+            
+            // GoatCounter public counter endpoints
+            const base = 'https://studio0808.goatcounter.com/counter/';
+            const urls = [
+                base + 'TOTAL.json',
+                base + encodeURIComponent('/') + '.json'
+            ];
+            
+            Promise.all(
+                urls.map(url => 
+                    fetch(url, { cache: 'no-store' })
+                        .then(res => res.ok ? res.json() : null)
+                        .catch(() => null)
+                )
+            ).then(results => {
+                let max = 0;
+                results.forEach(data => {
+                    if (data && data.count != null) {
+                        const countNum = parseInt(String(data.count).replace(/[^0-9]/g, ''), 10);
+                        if (!isNaN(countNum) && countNum > max) {
+                            max = countNum;
+                        }
+                    }
+                });
+                if (max > 0) {
+                    visitorText.innerText = `自 2026/06/27 起，本網站累積造訪次數：${max.toLocaleString()} 次`;
+                } else {
+                    visitorText.innerText = '歡迎光臨，感謝您的造訪！';
+                }
+            }).catch(() => {
+                visitorText.innerText = '歡迎光臨，感謝您的造訪！';
+            });
+        }
+
+
+        // 複製贊助連結
+        function copySponsorLink() {
+            const url = 'https://buymeacoffee.com/studio0808';
+            navigator.clipboard.writeText(url).then(() => {
+                const btnText = document.getElementById('copy-btn-text');
+                if (btnText) {
+                    const originalText = btnText.textContent;
+                    btnText.textContent = '已複製！';
+                    setTimeout(() => {
+                        btnText.textContent = originalText;
+                    }, 2000);
+                }
+            }).catch(() => {
+                prompt('請複製以下贊助連結：', url);
+            });
+        }
+        
+        // Execute when DOM is ready
+        function init() {
+            initVisitorCounter();
+            initCardUrls();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+
+    <!-- GoatCounter Analytics -->
+    <script data-goatcounter="https://studio0808.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+
+</body>
+</html>
